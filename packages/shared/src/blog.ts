@@ -34,6 +34,8 @@ export const cmsArticleSchema = z.object({
   excerpt: z.string(),
   publishedAt: z.string().nullable().optional(),
   readingTime: z.number().nullable().optional(),
+  authorName: z.string().nullable().optional(),
+  clinicalReviewer: z.string().nullable().optional(),
   topics: z.array(z.string()).nullable().optional(),
   contentType: z.enum(['article', 'faq', 'howto']).nullable().optional(),
   focusKeyword: z.string().nullable().optional(),

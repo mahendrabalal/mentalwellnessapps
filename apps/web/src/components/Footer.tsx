@@ -5,17 +5,17 @@ export function Footer() {
   return (
     <footer className="bg-gray-900 text-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
-          <div className="space-y-4">
-            <div className="h-12 w-auto flex items-center">
+          <div className="min-w-0 space-y-4 sm:col-span-2 lg:col-span-1">
+            <div className="h-12 w-full max-w-[240px] flex items-center">
               <svg
-                width="180"
+                width="240"
                 height="48"
-                viewBox="0 0 180 48"
+                viewBox="0 0 240 48"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-full w-auto object-contain brightness-0 invert"
+                className="h-full w-full object-contain brightness-0 invert"
               >
                 <text x="10" y="35" fontFamily="Arial, sans-serif" fontSize="20" fontWeight="bold" fill="#FFFFFF">
                   MentalWellnessApps
@@ -50,7 +50,7 @@ export function Footer() {
           </div>
 
           {/* Product */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-semibold mb-4">Product</h3>
             <ul className="space-y-2 text-gray-400">
               <li><Link href="/#features" className="hover:text-white transition-colors">Features</Link></li>
@@ -61,7 +61,7 @@ export function Footer() {
           </div>
 
           {/* Support */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-semibold mb-4">Support</h3>
             <ul className="space-y-2 text-gray-400">
               <li><Link href="/help" className="hover:text-white transition-colors">Help Center</Link></li>
@@ -73,7 +73,7 @@ export function Footer() {
           </div>
 
           {/* Legal */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-gray-400">
               <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>

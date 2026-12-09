@@ -9,6 +9,7 @@ import { getPreviewClient, getSanityClient } from './client'
 import {
   allArticlesQuery,
   articleBySlugQuery,
+  articleSitemapEntriesQuery,
   articleSlugsQuery,
   latestArticlesQuery,
   siteSettingsQuery,
@@ -82,4 +83,23 @@ export async function fetchArticleSlugs(): Promise<string[]> {
   return data
     .map((entry) => entry.slug)
     .filter((slug): slug is string => typeof slug === 'string' && slug.length > 0)
+}
+
+export interface ArticleSitemapEntry {
+  slug: string
+  lastModified?: string | null
+}
+
+export async function fetchArticleSitemapEntries(): Promise<ArticleSitemapEntry[]> {
+  if (!isSanityConfigured) {
+    return []
+  }
+
+  const entries = await getSanityClient().fetch<ArticleSitemapEntry[]>(
+    articleSitemapEntriesQuery
+  )
+
+  return entries.filter(
+    (entry) => typeof entry.slug === 'string' && entry.slug.length > 0
+  )
 }

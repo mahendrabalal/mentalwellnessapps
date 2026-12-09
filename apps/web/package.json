@@ -4,14 +4,13 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "postbuild": "next-sitemap",
     "dev": "next dev",
     "lint": "echo \"apps/web lint runs via Next.js checks in CI\"",
     "start": "next start",
     "test": "jest",
     "test:watch": "jest --watch",
     "type-check": "tsc --noEmit",
-    "clean": "rm -rf .next"
+    "clean": "rm -rf .next .next-dev"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.17",

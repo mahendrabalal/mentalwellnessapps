@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep the dev server's bundles separate from production build output.
+  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
+
   // Enable React strict mode for better error detection
   reactStrictMode: true,
 
@@ -51,7 +54,31 @@ const nextConfig = {
 
   // Security headers
   async headers() {
+    const noindexRoutes = [
+      '/admin/:path*',
+      '/analytics',
+      '/dashboard',
+      '/profile/:path*',
+      '/content/:path*',
+      '/mood/:path*',
+      '/onboarding',
+      '/onboarding/:path*',
+      '/safety/:path*',
+      '/auth/login',
+      '/auth/signup',
+      '/auth/forgot-password',
+    ]
+
     return [
+      ...noindexRoutes.map((source) => ({
+        source,
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      })),
       {
         source: '/(.*)',
         headers: [

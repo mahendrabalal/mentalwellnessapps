@@ -1,8 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase'
 import { Navbar } from '@/components/Navbar'
 import { SEOHead, SEO_CONFIG } from '@/components/SEOHead'
 import { buildBreadcrumbList, medicalWebPageStructuredData, softwareApplicationStructuredData } from '@/lib/seo'
@@ -12,7 +9,6 @@ import { BrandLogo } from '@/components/BrandLogo'
 import { CollapsibleSection } from '@/components/CollapsibleSection'
 import { fetchArticles } from '@/lib/cms/articleService'
 import { ArticleCard } from '@/components/blog/ArticleCard'
-import type { User } from '@supabase/supabase-js'
 import type { CmsArticle } from '@mental-wellness/shared'
 
 interface HomeProps {
@@ -20,63 +16,7 @@ interface HomeProps {
 }
 
 export default function Home({ articles }: HomeProps) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-  const supabase = createClient()
-  const router = useRouter()
-
-  useEffect(() => {
-    const getSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession()
-      setUser(session?.user ?? null)
-      setLoading(false)
-    }
-
-    getSession()
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        setUser(session?.user ?? null)
-        setLoading(false)
-      }
-    )
-
-    return () => subscription.unsubscribe()
-  }, [])
-
-  // Check if user wants to stay on landing page via URL parameter
-  const [showLandingPage, setShowLandingPage] = useState(false)
-
-  useEffect(() => {
-    // Check for landing page cookie (set by middleware) or URL parameter
-    const hasLandingCookie = document.cookie.includes('show_landing_page=true')
-    const urlParams = new URLSearchParams(window.location.search)
-    const forceLanding = urlParams.get('landing') === 'true'
-
-    if (forceLanding || hasLandingCookie) {
-      setShowLandingPage(true)
-      // Clear the cookie after reading to prevent automatic landing page on next visit
-      if (hasLandingCookie) {
-        document.cookie = 'show_landing_page=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'
-      }
-    } else if (user && !loading) {
-      // Only redirect if user is authenticated AND not explicitly viewing landing
-      router.push('/dashboard')
-    }
-  }, [user, loading, router])
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-therapy-600 mx-auto"></div>
-          <p className="text-gray-600 mt-4">Loading...</p>
-        </div>
-      </div>
-    )
-  }
-
-  // Show modern landing page for non-authenticated users OR authenticated users who want to view it
+  // The public landing page does not depend on authentication.
   const structuredData = [
     softwareApplicationStructuredData({
       name: 'Mental Wellness App',
@@ -171,30 +111,6 @@ export default function Home({ articles }: HomeProps) {
         modifiedTime={HOMEPAGE_LAST_MODIFIED}
         structuredData={structuredData}
       />
-
-      {/* Dashboard Shortcut for Authenticated Users */}
-      {user && showLandingPage && (
-        <div className="fixed top-4 right-4 z-50">
-          <div className="bg-therapy-600 text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-3">
-            <span className="text-sm">Welcome back!</span>
-            <Link
-              href="/dashboard"
-              className="bg-white text-therapy-600 px-3 py-1 rounded text-sm font-medium hover:bg-gray-100 transition-colors"
-            >
-              Go to Dashboard
-            </Link>
-            <button
-              onClick={() => setShowLandingPage(false)}
-              className="text-white hover:text-gray-200 transition-colors"
-              aria-label="Close notification"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Modern Landing Page */}
       <div className="min-h-screen bg-white">
@@ -748,9 +664,9 @@ export default function Home({ articles }: HomeProps) {
         {/* Footer */}
         <footer className="bg-gray-900 text-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {/* Brand */}
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4 sm:col-span-2 lg:col-span-1">
                 <div className="w-full max-w-[220px]">
                   <BrandLogo variant="onDark" className="w-full h-auto" />
                 </div>
@@ -782,7 +698,7 @@ export default function Home({ articles }: HomeProps) {
               </div>
 
               {/* Product */}
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-lg font-semibold mb-4">Product</h3>
                 <ul className="space-y-2 text-gray-400">
                   <li><Link href="/features" className="hover:text-white transition-colors">Features</Link></li>
@@ -793,7 +709,7 @@ export default function Home({ articles }: HomeProps) {
               </div>
 
               {/* Support */}
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-lg font-semibold mb-4">Support</h3>
                 <ul className="space-y-2 text-gray-400">
                   <li><Link href="/help" className="hover:text-white transition-colors">Help Center</Link></li>
@@ -804,7 +720,7 @@ export default function Home({ articles }: HomeProps) {
               </div>
 
               {/* Legal */}
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-lg font-semibold mb-4">Legal</h3>
                 <ul className="space-y-2 text-gray-400">
                   <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>

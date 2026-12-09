@@ -1,25 +1,9 @@
-# *
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /_next/
-Disallow: /user/*/dashboard
-Disallow: /user/*/profile
-Disallow: /user/*/settings
-Disallow: /user/*/assessment*
-Disallow: /user/*/results*
 
-# GPTBot
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
-Disallow: /_next/
-Disallow: /user/*/dashboard
-Disallow: /user/*/profile
-Disallow: /user/*/settings
 
-# Host
-Host: https://www.mentalwellnessapps.com
-
-# Sitemaps
 Sitemap: https://www.mentalwellnessapps.com/sitemap.xml

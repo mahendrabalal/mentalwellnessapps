@@ -50,6 +50,11 @@ export default function BlogArticlePage({
 
   const clinicalReview = article.clinicalReview
   const authors: CmsAuthor[] = article.authors ?? []
+  const authorNames = authors.map((author) => author.name)
+  const byline = authorNames.length
+    ? authorNames.join(', ')
+    : article.authorName || 'Editorial Team'
+  const reviewerName = article.clinicalReviewer || clinicalReview?.reviewer
 
   const pageTitle = article.seo?.metaTitle ?? article.title
   const pageDescription = article.seo?.metaDescription ?? article.excerpt
@@ -70,25 +75,26 @@ export default function BlogArticlePage({
   const articleUrl = buildAbsoluteUrl(`/blog/${article.slug.current}`)
   const updatedDate = article.updatedAt ?? article._updatedAt ?? publishedDate ?? undefined
 
-  // TODO: Add conditional FAQ/HowTo schema based on article.contentType
-  // - If contentType === 'faq', use buildFaqStructuredData()
-  // - If contentType === 'howto', use buildHowToStructuredData()
-  // - If contentType === 'article', use MedicalScholarlyArticle (current behavior)
   const structuredData = [
     {
       '@context': 'https://schema.org',
-      '@type': 'MedicalScholarlyArticle',
+      '@type': 'BlogPosting',
       headline: pageTitle,
       description: pageDescription,
       url: articleUrl,
       datePublished: publishedDate,
       dateModified: updatedDate ?? publishedDate,
       image: ogImage ?? heroImageUrl ?? buildAbsoluteUrl('/og-default.png'),
-      author: authors.length
-        ? authors.map((author) => ({
+      author: authorNames.length
+        ? authorNames.map((name) => ({
           '@type': 'Person',
-          name: author.name,
+          name,
         }))
+        : article.authorName
+          ? { '@type': 'Person', name: article.authorName }
+          : undefined,
+      reviewedBy: reviewerName
+        ? { '@type': 'Person', name: reviewerName }
         : undefined,
       publisher: organizationStructuredData({ includeContext: false }),
       isAccessibleForFree: true,
@@ -111,11 +117,12 @@ export default function BlogArticlePage({
         ogImageAlt={article.heroImage?.alt ?? article.title}
         publishedTime={publishedDate ?? undefined}
         modifiedTime={updatedDate}
-        author={authors.length ? authors.map((author) => author.name).join(', ') : undefined}
+        author={byline}
         keywords={articleKeywords}
+        canonical={articleUrl}
         structuredData={structuredData}
       />
-      <Navbar variant="default" />
+      <Navbar variant="marketing" />
 
       <BlogHeader
         title="Mental Wellness Blog"
@@ -127,7 +134,7 @@ export default function BlogArticlePage({
           {/* Main Content Area */}
           <article className="lg:col-span-8">
             <header className="mb-8">
-              <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 mb-6 sm:text-5xl leading-tight">
+              <h1 className="mb-6 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
                 {article.title}
               </h1>
               <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-wellness-600 mb-6 uppercase tracking-wider">
@@ -138,10 +145,10 @@ export default function BlogArticlePage({
                     <span>{article.readingTime} min read</span>
                   </>
                 ) : null}
-                <span>• By {authors.length ? authors.map((a) => a.name).join(', ') : 'Editorial Team'}</span>
+                <span>• By {byline}</span>
               </div>
 
-              {clinicalReview?.reviewer ? (
+              {reviewerName ? (
                 <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-5 py-4 text-sm text-emerald-900 mb-8 flex items-start gap-3">
                   <div className="mt-1 flex-shrink-0">
                     <svg className="h-5 w-5 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
@@ -150,12 +157,12 @@ export default function BlogArticlePage({
                   </div>
                   <div>
                     <p className="font-bold">
-                      Clinically reviewed by {clinicalReview.reviewer}
-                      {clinicalReview.credential
+                      Clinically reviewed by {reviewerName}
+                      {!article.clinicalReviewer && clinicalReview?.credential
                         ? `, ${clinicalReview.credential}`
                         : ''}
                     </p>
-                    {clinicalReview.reviewedAt ? (
+                    {clinicalReview?.reviewedAt ? (
                       <p className="text-emerald-700 opacity-80">
                         Reviewed on{' '}
                         {format(new Date(clinicalReview.reviewedAt), 'MMMM d, yyyy')}
@@ -173,7 +180,7 @@ export default function BlogArticlePage({
                   <img
                     src={heroImageUrl}
                     alt={article.heroImage?.alt ?? article.title}
-                    className="aspect-[16/9] w-full object-cover bg-gray-50"
+                    className="h-auto w-full bg-gray-50"
                   />
                 </div>
                 {(article.heroImage?.caption || article.heroImage?.credit) && (
@@ -181,7 +188,7 @@ export default function BlogArticlePage({
                     {article.heroImage.caption}
                     {article.heroImage.caption && article.heroImage.credit ? ' ' : ''}
                     {article.heroImage.credit && (
-                      <span className="italic">Image Credit: {article.heroImage.credit}</span>
+                      <span className="italic">Image source: {article.heroImage.credit}</span>
                     )}
                   </figcaption>
                 )}

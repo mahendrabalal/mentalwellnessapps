@@ -128,11 +128,6 @@ export function websiteStructuredData(): StructuredData {
     '@type': 'WebSite',
     url: SITE_URL,
     name: 'Mental Wellness App',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${SITE_URL}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
   }
 }
 
@@ -145,15 +140,6 @@ export function organizationStructuredData({ includeContext = true }: { includeC
     sameAs: [
       'https://www.linkedin.com/company/mentalwellnessapp',
       'https://www.youtube.com/@mentalwellnessapp',
-    ],
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        telephone: '+1-800-555-0100',
-        contactType: 'customer support',
-        areaServed: 'US',
-        availableLanguage: ['English'],
-      },
     ],
   }
 

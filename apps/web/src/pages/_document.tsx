@@ -51,8 +51,6 @@ class MyDocument extends Document {
           {/* Global Site Metadata */}
           <meta name="author" content="Mental Wellness App" />
           {/* Meta description removed - handled by page-specific SEOHead component to prevent duplicates */}
-          <meta name="keywords" content="mental health, anxiety, burnout, depression, therapy, counseling, stress management, emotional wellness, mental wellness tools, free mental health support" />
-
           {/* Healthcare & HIPAA Compliance Meta */}
           <meta name="healthcare-platform" content="mental-wellness" />
           <meta name="hipaa-compliant" content="true" />
@@ -64,11 +62,6 @@ class MyDocument extends Document {
           <meta name="rating" content="general" />
           <meta name="distribution" content="global" />
           <meta name="language" content="en" />
-
-          {/* Enhanced Robots Meta */}
-          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-          <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-          <meta name="bingbot" content="index, follow" />
 
           {/* Open Graph/Facebook */}
           <meta property="og:type" content="website" />

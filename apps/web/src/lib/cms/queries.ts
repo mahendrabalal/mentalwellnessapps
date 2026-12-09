@@ -26,8 +26,9 @@ const listingFields = `
   excerpt,
   publishedAt,
   readingTime,
+  authorName,
+  clinicalReviewer,
   topics,
-  status,
   hipaaDisclaimerOverride,
   clinicalReview{
     reviewer,
@@ -57,7 +58,7 @@ export const allArticlesQuery = groq`
 `
 
 export const latestArticlesQuery = groq`
-*[_type == "article" && defined(slug.current) && status != "draft"]
+*[_type == "article" && defined(slug.current)]
 | order(coalesce(publishedAt, _createdAt) desc)[0...20] {
   ${listingFields}
 }
@@ -72,6 +73,14 @@ export const articleBySlugQuery = groq`
 export const articleSlugsQuery = groq`
 *[_type == "article" && defined(slug.current)]{
   "slug": slug.current
+}
+`
+
+export const articleSitemapEntriesQuery = groq`
+*[_type == "article" && defined(slug.current)]
+| order(coalesce(publishedAt, _createdAt) desc) {
+  "slug": slug.current,
+  "lastModified": coalesce(_updatedAt, publishedAt, _createdAt)
 }
 `
 

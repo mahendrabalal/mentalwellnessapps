@@ -10,7 +10,7 @@ export const BlogHeader: React.FC<BlogHeaderProps> = ({
     subtitle = "Mental health tips and insights"
 }) => {
     return (
-        <header className="relative overflow-hidden bg-[#24D1D4] py-14 text-[#0B4F54]">
+        <header className="relative overflow-hidden bg-[#24D1D4] pb-14 pt-24 text-[#0B4F54] sm:pt-28">
             {/* Abstract Shapes - Two circles on the right */}
             <div className="absolute top-0 right-0 h-full w-[45%] pointer-events-none sm:block hidden">
                 <svg viewBox="0 0 400 200" className="h-full w-full opacity-60">
