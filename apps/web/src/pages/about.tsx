@@ -138,8 +138,8 @@ export default function AboutPage() {
                 MentalWellnessApps offers educational articles and self-guided wellness tools
                 for people who want to learn and reflect at their own pace. These resources are
                 not a diagnosis or treatment, and they don’t replace care from a qualified
-                professional. If an article has a clinical reviewer, their details are shown
-                on that article.
+                professional. Our articles are educational resources and are not individually
+                reviewed by a clinician.
               </p>
             </div>
 

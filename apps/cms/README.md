@@ -44,7 +44,7 @@ This will deploy the Studio to Sanity's managed hosting.
 
 ## Schemas
 
-- `article`: Long-form content with HIPAA disclaimer overrides and clinical review metadata.
+- `article`: Long-form content with HIPAA disclaimer overrides.
 - `author`: Contributor biographies with credentials and headshots.
 - `siteSettings`: Global disclaimers and social metadata.
 - `callout` object: Reusable inline callouts with critical/info/success variants.

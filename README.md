@@ -108,7 +108,7 @@ The application will be available at `http://localhost:3000`.
 3. Seed the Studio (optional) by running `npm run cms:dev` and creating entries for:
    - `Site Settings` (global disclaimer + metadata)
    - Authors
-   - Articles (hero image, SEO, clinical review metadata)
+   - Articles (hero image, SEO metadata, authors)
 4. Publish an article and visit `http://localhost:3000/blog` to see it rendered in the web app.
 5. Configure a webhook in Sanity to `POST https://your-domain/api/revalidate/sanity?secret=SANITY_REVALIDATE_SECRET` so published updates trigger ISR revalidation.
 

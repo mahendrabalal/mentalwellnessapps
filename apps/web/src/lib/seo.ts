@@ -454,39 +454,6 @@ export function medicalEntityStructuredData({
   return schema
 }
 
-export function reviewedByStructuredData({
-  reviewedBy,
-  dateReviewed,
-  medicalOrganization
-}: {
-  reviewedBy: {
-    name: string
-    credentials: string
-    expertise?: string
-  }
-  dateReviewed: string
-  medicalOrganization?: string
-}): StructuredData {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ReviewedBy',
-    author: {
-      '@type': 'Person',
-      name: reviewedBy.name,
-      jobTitle: reviewedBy.credentials,
-      knowsAbout: reviewedBy.expertise
-    },
-    dateReviewed,
-    publisher: medicalOrganization ? {
-      '@type': 'Organization',
-      name: medicalOrganization
-    } : {
-      '@type': 'Organization',
-      name: 'Mental Wellness Apps Clinical Review Board'
-    }
-  }
-}
-
 // Enhanced medical schemas for healthcare SEO
 export function medicalClinicStructuredData({
   name,
@@ -645,11 +612,7 @@ export function medicalFAQStructuredData(faqs: Array<{
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
-        author: {
-          '@type': 'Organization',
-          name: 'Mental Wellness Apps Medical Review Board'
-        }
+        text: faq.answer
       },
       about: faq.medicalCondition ? {
         '@type': 'MedicalCondition',

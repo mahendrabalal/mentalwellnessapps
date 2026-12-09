@@ -4,7 +4,7 @@ import { SEOHead } from '@/components/SEOHead'
 import { QuickAnxietyRelief } from '@/components/QuickAnxietyRelief'
 import { GuestToolBanner } from '@/components/GuestToolBanner'
 import { LegalDisclaimer } from '@/components/LegalDisclaimer'
-import { medicalWebPageStructuredData, medicalEntityStructuredData, reviewedByStructuredData } from '@/lib/seo'
+import { medicalWebPageStructuredData, medicalEntityStructuredData } from '@/lib/seo'
 import { TOOLS_PAGES_DATES } from '@/lib/seo-constants'
 
 export default function AnxietyReliefTool() {
@@ -25,15 +25,6 @@ export default function AnxietyReliefTool() {
       typicalTest: ['GAD-7 Assessment', 'PHQ-9', 'Anxiety Screening Tools'],
       medicalSpecialty: 'Psychiatry'
     }),
-    reviewedByStructuredData({
-      reviewedBy: {
-        name: 'Dr. Michael Chen',
-        credentials: 'M.D., Psychiatrist',
-        expertise: 'Anxiety disorders, panic disorders, cognitive behavioral therapy'
-      },
-      dateReviewed: '2025-10-28',
-      medicalOrganization: 'Anxiety and Depression Association of America'
-    })
   ]
 
   return (
@@ -117,32 +108,6 @@ export default function AnxietyReliefTool() {
               <span className="bg-purple-100 text-purple-800 text-xs font-medium px-3 py-1 rounded-full">
                 ✓ Works instantly
               </span>
-            </div>
-          </div>
-
-          {/* Medical Review & Credentials */}
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-8">
-            <div className="flex items-start space-x-3">
-              <div className="flex-shrink-0">
-                <svg className="w-6 h-6 text-green-600 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div className="flex-grow">
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="text-sm font-semibold text-green-900">Clinically Reviewed</span>
-                  <span className="text-sm text-green-700">•</span>
-                  <span className="text-sm text-green-700">Last updated: October 28, 2025</span>
-                </div>
-                <p className="text-sm text-green-800">
-                  These anxiety relief techniques are based on Cognitive Behavioral Therapy (CBT) and mindfulness practices, reviewed by Dr. Michael Chen, M.D., Psychiatrist specializing in anxiety disorders. Tools follow guidelines from the Anxiety and Depression Association of America (ADAA).
-                </p>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <span className="bg-white text-green-700 text-xs px-2 py-1 rounded">M.D. Psychiatry</span>
-                  <span className="bg-white text-green-700 text-xs px-2 py-1 rounded">CBT-Based</span>
-                  <span className="bg-white text-green-700 text-xs px-2 py-1 rounded">ADAA Guidelines</span>
-                </div>
-              </div>
             </div>
           </div>
 

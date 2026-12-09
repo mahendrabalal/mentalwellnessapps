@@ -35,21 +35,12 @@ export const cmsArticleSchema = z.object({
   publishedAt: z.string().nullable().optional(),
   readingTime: z.number().nullable().optional(),
   authorName: z.string().nullable().optional(),
-  clinicalReviewer: z.string().nullable().optional(),
   topics: z.array(z.string()).nullable().optional(),
   contentType: z.enum(['article', 'faq', 'howto']).nullable().optional(),
   focusKeyword: z.string().nullable().optional(),
   relatedKeywords: z.array(z.string()).nullable().optional(),
   heroImage: cmsImageSchema.nullable().optional(),
   authors: z.array(cmsAuthorSchema).nullable().optional(),
-  clinicalReview: z
-    .object({
-      reviewer: z.string().nullable().optional(),
-      credential: z.string().nullable().optional(),
-      reviewedAt: z.string().nullable().optional(),
-    })
-    .nullable()
-    .optional(),
   hipaaDisclaimerOverride: z.string().nullable().optional(),
   seo: z
     .object({

@@ -3,7 +3,7 @@ import { Navbar } from '@/components/Navbar'
 import { SEOHead } from '@/components/SEOHead'
 import { GuestToolBanner } from '@/components/GuestToolBanner'
 import { LegalDisclaimer } from '@/components/LegalDisclaimer'
-import { medicalWebPageStructuredData, medicalEntityStructuredData, reviewedByStructuredData } from '@/lib/seo'
+import { medicalWebPageStructuredData, medicalEntityStructuredData } from '@/lib/seo'
 import { SUPPORT_PAGES_DATES } from '@/lib/seo-constants'
 
 export default function TraumaRecoverySupport() {
@@ -24,15 +24,6 @@ export default function TraumaRecoverySupport() {
       typicalTest: ['PCL-5', 'CAPS-5', 'Trauma Screening Questionnaire'],
       medicalSpecialty: 'Psychiatry'
     }),
-    reviewedByStructuredData({
-      reviewedBy: {
-        name: 'Dr. Sarah Martinez',
-        credentials: 'Ph.D., Clinical Psychologist',
-        expertise: 'Trauma psychology, PTSD treatment, EMDR therapy'
-      },
-      dateReviewed: '2025-10-28',
-      medicalOrganization: 'International Society for Traumatic Stress Studies'
-    })
   ]
 
   return (
@@ -139,32 +130,6 @@ export default function TraumaRecoverySupport() {
                 <Link href="/crisis-support" className="inline-flex items-center text-sm font-medium text-red-700 hover:text-red-900 underline">
                   Get Crisis Support →
                 </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Medical Review */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
-            <div className="flex items-start space-x-3">
-              <div className="flex-shrink-0">
-                <svg className="w-6 h-6 text-blue-600 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div className="flex-grow">
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="text-sm font-semibold text-blue-900">Clinically Reviewed</span>
-                  <span className="text-sm text-blue-700">•</span>
-                  <span className="text-sm text-blue-700">Last updated: October 28, 2025</span>
-                </div>
-                <p className="text-sm text-blue-800">
-                  This trauma recovery guide has been reviewed by Dr. Sarah Martinez, Ph.D., Clinical Psychologist specializing in trauma psychology and PTSD treatment. All techniques are evidence-based and trauma-informed.
-                </p>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <span className="bg-white text-blue-700 text-xs px-2 py-1 rounded">Ph.D. Clinical Psychology</span>
-                  <span className="bg-white text-blue-700 text-xs px-2 py-1 rounded">Trauma Specialist</span>
-                  <span className="bg-white text-blue-700 text-xs px-2 py-1 rounded">EMDR Certified</span>
-                </div>
               </div>
             </div>
           </div>

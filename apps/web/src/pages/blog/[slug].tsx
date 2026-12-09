@@ -48,13 +48,11 @@ export default function BlogArticlePage({
     ? format(new Date(publishedDate), 'MMMM d, yyyy')
     : null
 
-  const clinicalReview = article.clinicalReview
   const authors: CmsAuthor[] = article.authors ?? []
   const authorNames = authors.map((author) => author.name)
   const byline = authorNames.length
     ? authorNames.join(', ')
     : article.authorName || 'Editorial Team'
-  const reviewerName = article.clinicalReviewer || clinicalReview?.reviewer
 
   const pageTitle = article.seo?.metaTitle ?? article.title
   const pageDescription = article.seo?.metaDescription ?? article.excerpt
@@ -93,9 +91,6 @@ export default function BlogArticlePage({
         : article.authorName
           ? { '@type': 'Person', name: article.authorName }
           : undefined,
-      reviewedBy: reviewerName
-        ? { '@type': 'Person', name: reviewerName }
-        : undefined,
       publisher: organizationStructuredData({ includeContext: false }),
       isAccessibleForFree: true,
       inLanguage: article.language ?? 'en-US',
@@ -147,30 +142,6 @@ export default function BlogArticlePage({
                 ) : null}
                 <span>• By {byline}</span>
               </div>
-
-              {reviewerName ? (
-                <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-5 py-4 text-sm text-emerald-900 mb-8 flex items-start gap-3">
-                  <div className="mt-1 flex-shrink-0">
-                    <svg className="h-5 w-5 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-bold">
-                      Clinically reviewed by {reviewerName}
-                      {!article.clinicalReviewer && clinicalReview?.credential
-                        ? `, ${clinicalReview.credential}`
-                        : ''}
-                    </p>
-                    {clinicalReview?.reviewedAt ? (
-                      <p className="text-emerald-700 opacity-80">
-                        Reviewed on{' '}
-                        {format(new Date(clinicalReview.reviewedAt), 'MMMM d, yyyy')}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
-              ) : null}
             </header>
 
             {heroImageUrl ? (

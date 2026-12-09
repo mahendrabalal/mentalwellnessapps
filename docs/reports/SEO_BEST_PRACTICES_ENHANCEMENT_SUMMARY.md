@@ -1,5 +1,7 @@
 # SEO Best Practices Enhancement Summary
 
+> Historical report: reviewer identities and medical review claims described below were removed on December 9, 2026 because they could not be verified. They are not current site features.
+
 ## 🎯 **Objective**: Upgrade SEO implementation from A- (85/100) to A+ (95/100) for 2025 healthcare standards
 
 ## 📅 **Enhancement Date**: October 28, 2025

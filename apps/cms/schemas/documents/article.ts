@@ -77,12 +77,6 @@ export default defineType({
       description: "Name of the person who wrote the article. Leave blank to use the Editorial Team byline.",
     }),
     defineField({
-      name: "clinicalReviewer",
-      type: "string",
-      title: "Clinical reviewer (optional)",
-      description: "Only name a licensed clinician who reviewed this article; include their credentials.",
-    }),
-    defineField({
       name: "body",
       type: "array",
       title: "Body Content",

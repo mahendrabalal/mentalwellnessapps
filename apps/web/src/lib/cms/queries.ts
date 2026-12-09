@@ -27,14 +27,8 @@ const listingFields = `
   publishedAt,
   readingTime,
   authorName,
-  clinicalReviewer,
   topics,
   hipaaDisclaimerOverride,
-  clinicalReview{
-    reviewer,
-    credential,
-    reviewedAt
-  },
   seo{
     metaTitle,
     metaDescription

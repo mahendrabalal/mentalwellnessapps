@@ -217,32 +217,6 @@ export default function GroundingScript54321() {
             </div>
           </div>
 
-          {/* Medical Review & Credentials */}
-          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-12 max-w-4xl mx-auto">
-            <div className="flex items-start space-x-3">
-              <div className="flex-shrink-0">
-                <svg className="w-6 h-6 text-purple-600 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div className="flex-grow">
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="text-sm font-semibold text-purple-900">Clinically Reviewed</span>
-                  <span className="text-sm text-purple-700">•</span>
-                  <span className="text-sm text-purple-700">Last updated: October 28, 2025</span>
-                </div>
-                <p className="text-sm text-purple-800">
-                  The 5-4-3-2-1 grounding technique is a well-established sensory grounding method used in trauma-informed care, reviewed by Dr. Emily Rodriguez, LCSW, Licensed Clinical Social Worker with expertise in anxiety and trauma recovery. This approach follows guidelines from the International Society for Traumatic Stress Studies (ISTSS).
-                </p>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <span className="bg-white text-purple-700 text-xs px-2 py-1 rounded">LCSW Trauma Specialist</span>
-                  <span className="bg-white text-purple-700 text-xs px-2 py-1 rounded">Sensory Grounding</span>
-                  <span className="bg-white text-purple-700 text-xs px-2 py-1 rounded">ISTSS Guidelines</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* Interactive Exercise */}
           {!isStarted ? (
             <div className="bg-white rounded-xl shadow-lg p-8 mb-12">
